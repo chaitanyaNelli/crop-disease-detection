@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Crop Disease Detection</title>
+<style>body{font-family:sans-serif;max-width:520px;margin:40px auto;padding:0 16px;text-align:center}button{background:#2e7d32;color:#fff;border:0;padding:12px 24px;border-radius:8px;cursor:pointer}#result{margin-top:20px;font-size:18px}img{max-width:100%;margin-top:16px;border-radius:8px}</style></head>
+<body><h1>Crop Disease Detection</h1><p>Upload a leaf photo. AI will detect the disease.</p>
+<input type="file" id="file" accept="image/*"><br><br>
+<button onclick="predict()">Detect Disease</button><div id="result"></div><img id="preview">
+<script>
+async function predict(){const f=document.getElementById('file').files[0];if(!f){alert('First select a photo');return;}
+document.getElementById('preview').src=URL.createObjectURL(f);
+const fd=new FormData();fd.append('file',f);
+document.getElementById('result').textContent='Checking...';
+const r=await fetch('/predict',{method:'POST',body:fd});const d=await r.json();
+document.getElementById('result').innerHTML='<b>'+d.disease.replaceAll('_',' ')+'</b><br>Confidence: '+d.confidence+'%';}
+</script></body></html>
