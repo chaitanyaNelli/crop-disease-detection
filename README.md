@@ -1,28 +1,36 @@
 # Crop Disease Detection AI
 
 Upload a crop leaf photo and the AI detects the disease with a confidence score.
-Built with PyTorch (ResNet-18 transfer learning) + FastAPI.
 
-## How to run
+Built with **TensorFlow / Keras (MobileNetV2 transfer learning)** and a Gradio web interface for real-time use.
 
-1. Install libraries:
-   ```
-   pip install -r requirements.txt
-   ```
-2. Download the PlantVillage dataset from Kaggle and arrange it as:
-   ```
-   data/train/<class_name>/*.jpg
-   data/val/<class_name>/*.jpg
-   ```
-3. Train the model:
-   ```
-   python train.py
-   ```
-4. Start the app:
-   ```
-   uvicorn app:app --reload
-   ```
-5. Open http://127.0.0.1:8000 in your browser.
+## Results
+
+- **Validation accuracy: 82.77%**
+- Dataset: PlantVillage
+- Classes: 38 crop disease / healthy classes
+- Input: 224 × 224 leaf image
+- Output: Top-3 predictions with confidence scores
 
 ## Tech stack
-Python, PyTorch, TorchVision, FastAPI, HTML/CSS/JavaScript
+
+Python, TensorFlow, Keras, MobileNetV2, Gradio, NumPy
+
+## How it works
+
+1. A leaf photo is resized to 224 × 224 and normalized.
+2. The MobileNetV2 transfer-learning model, fine-tuned on PlantVillage, predicts across 38 classes.
+3. The app returns the most likely disease (or healthy) labels with confidence scores.
+
+## Run locally
+
+```bash
+pip install tensorflow gradio numpy
+python app.py
+```
+
+> The trained model file (`crop_disease_model.keras`) and `classes.json` are used by the deployed Gradio app.
+
+## Author
+
+Nelli Chaitanya — B.Tech, Artificial Intelligence & Machine Learning, Mohan Babu University (Class of 2027)
